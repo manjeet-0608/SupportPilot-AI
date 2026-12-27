@@ -86,13 +86,14 @@ python app.py
 
 GitHub: [@manjeet-0608](https://github.com/manjeet-0608)
 
+
 ## 📸 Project Screenshots
 
 ### Customer Portal
-![Customer Portal](screenshots/customer-portal.png)
+![Customer Portal](screenshots/customer-portal.webp)
 
 ### Admin Dashboard
-![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Dashboard](screenshots/admin-dashboard.webp)
 
 🎯 Project Goal
 
