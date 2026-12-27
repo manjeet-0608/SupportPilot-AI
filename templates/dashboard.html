@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SupportPilot AI | Admin Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #111c3a;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 45px;
+            padding-left: 10px;
+        }
+
+        .brand span { color: #818cf8; }
+
+        .nav-label {
+            color: #8793b5;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link-custom {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #bdc7df;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: #26365f;
+            color: white;
+        }
+
+        .nav-link-custom.active {
+            border-left: 3px solid #818cf8;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 25px;
+            left: 20px;
+            right: 20px;
+            padding: 15px;
+            background: #1c2a4d;
+            border-radius: 12px;
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-subtitle {
+            color: #8490a7;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 9px 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .profile-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #e8eaff;
+            color: #5146c7;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #edf0f7;
+            border-radius: 15px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(25,40,80,0.035);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover { transform: translateY(-3px); }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .icon-blue { background: #e9efff; color: #4263eb; }
+        .icon-orange { background: #fff2df; color: #ed9a27; }
+        .icon-red { background: #ffe8eb; color: #e34c64; }
+        .icon-green { background: #e4f8ed; color: #218653; }
+        .icon-purple { background: #f0eaff; color: #7652c8; }
+
+        .stat-label {
+            color: #8490a7;
+            font-size: 14px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 5px 0 0;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #edf0f7;
+            border-radius: 15px;
+            padding: 24px;
+            margin-top: 28px;
+            box-shadow: 0 5px 20px rgba(25,40,80,0.035);
+        }
+
+        .section-heading {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .section-description {
+            color: #8a94a8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 270px;
+            width: 100%;
+        }
+
+        .form-control, .form-select {
+            padding: 11px 13px;
+            border-color: #e5e9f2;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129,140,248,0.13);
+        }
+
+        .table {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .table thead th {
+            background: #f5f7fc;
+            color: #69758d;
+            font-weight: 600;
+            padding: 15px 12px;
+            border-bottom: 1px solid #e9edf5;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 16px 12px;
+            vertical-align: middle;
+            border-color: #edf0f6;
+        }
+
+        .table tbody tr:hover { background: #fafbff; }
+
+        .customer-name {
+            font-weight: 600;
+            color: #263453;
+        }
+
+        .complaint-text {
+            min-width: 170px;
+            max-width: 250px;
+            color: #64718a;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .priority-high { background: #ffe8eb; color: #d93650; }
+        .priority-medium { background: #fff2d9; color: #b77916; }
+        .priority-low { background: #e4f8ed; color: #218653; }
+
+        .status-pending { color: #c18116; font-weight: 600; }
+        .status-resolved { color: #218653; font-weight: 600; }
+
+        .resolve-btn {
+            background: #e6f7ee;
+            color: #218653;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .resolve-btn:hover { background: #c9f0da; }
+
+        .ai-result {
+            min-width: 250px;
+            max-width: 350px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+            color: #596780;
+            font-size: 12px;
+        }
+
+        .ai-label {
+            color: #6558d3;
+            font-weight: 700;
+        }
+
+        .empty-message {
+            padding: 35px !important;
+            text-align: center;
+            color: #8993a8;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 75px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 17px;
+                padding: 0;
+                text-align: center;
+            }
+
+            .brand-name, .nav-label, .nav-text, .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-link-custom {
+                justify-content: center;
+                padding: 14px 5px;
+                font-size: 20px;
+            }
+
+            .main-content {
+                margin-left: 75px;
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .main-content { padding: 15px; }
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .page-title { font-size: 22px; }
+            .section-card { padding: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="bi bi-headset"></i>
+        <span class="brand-name">SupportPilot</span>
+        <span> AI</span>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <a href="/dashboard" class="nav-link-custom active">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span class="nav-text">Dashboard</span>
+    </a>
+
+    <a href="#analytics" class="nav-link-custom">
+        <i class="bi bi-bar-chart"></i>
+        <span class="nav-text">Analytics</span>
+    </a>
+
+    <a href="#complaints" class="nav-link-custom">
+        <i class="bi bi-ticket-detailed"></i>
+        <span class="nav-text">Complaints</span>
+    </a>
+
+    <div class="nav-label mt-4">SYSTEM</div>
+
+    <a href="/" class="nav-link-custom">
+        <i class="bi bi-house"></i>
+        <span class="nav-text">Customer Portal</span>
+    </a>
+
+    <div class="sidebar-bottom">
+        <i class="bi bi-stars"></i>
+        Powered by SupportPilot AI
+        <br>
+        <span>Smart Customer Support</span>
+    </div>
+
+</aside>
+
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-subtitle">
+                Welcome back! Here's what's happening with your support system.
+            </p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <div class="fw-bold small">Admin</div>
+                <div class="text-secondary" style="font-size:11px;">
+                    Support Manager
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Statistics Cards -->
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Complaints</span>
+                    <div class="stat-icon icon-blue">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+                </div>
+                <h2 class="stat-number">{{ total }}</h2>
+                <small class="text-secondary">All customer complaints</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Pending Complaints</span>
+                    <div class="stat-icon icon-orange">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+                <h2 class="stat-number">{{ pending }}</h2>
+                <small class="text-secondary">Waiting for resolution</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">High Priority</span>
+                    <div class="stat-icon icon-red">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                </div>
+                <h2 class="stat-number">{{ high_priority }}</h2>
+                <small class="text-secondary">Require urgent attention</small>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Resolved Complaints</span>
+                    <div class="stat-icon icon-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+                <h2 class="stat-number">{{ resolved }}</h2>
+                <small class="text-secondary">Successfully resolved</small>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Support Performance</span>
+                    <div class="stat-icon icon-purple">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                </div>
+                <h2 class="stat-number">{{ performance }}%</h2>
+                <small class="text-secondary">Complaint resolution rate</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Analytics Charts -->
+    <div class="section-card" id="analytics">
+
+        <h3 class="section-heading">
+            <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+            Support Analytics
+        </h3>
+
+        <p class="section-description">
+            Understand complaint categories and priority distribution.
+        </p>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-lg-7">
+                <div class="border rounded-3 p-3 h-100">
+                    <h6 class="fw-bold mb-3">Category-wise Complaints</h6>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="border rounded-3 p-3 h-100">
+                    <h6 class="fw-bold mb-3">Priority Distribution</h6>
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Complaint Management -->
+    <div class="section-card" id="complaints">
+
+        <h3 class="section-heading">
+            <i class="bi bi-ticket-detailed text-primary me-2"></i>
+            Customer Complaints
+        </h3>
+
+        <p class="section-description">
+            Manage customer requests and view AI-powered analysis.
+        </p>
+
+        <!-- Search and Filters -->
+        <div class="row g-3 mt-3 mb-3">
+
+            <div class="col-md-5">
+                <input type="text" id="searchInput"
+                       class="form-control"
+                       placeholder="Search customer or complaint...">
+            </div>
+
+            <div class="col-md-3">
+                <select id="priorityFilter" class="form-select">
+                    <option value="">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <div class="col-md-1">
+                <button type="button" id="resetFilters"
+                        class="btn btn-outline-secondary w-100"
+                        title="Reset filters">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Complaints Table -->
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Complaint</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>AI Analysis</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintsTable">
+
+                    {% for complaint in complaints %}
+
+                    <tr class="complaint-row"
+                        data-name="{{ complaint[1] | lower }}"
+                        data-complaint="{{ complaint[2] | lower }}"
+                        data-priority="{{ complaint[4] }}"
+                        data-status="{{ complaint[5] }}">
+
+                        <td class="fw-bold text-secondary">
+                            #{{ complaint[0] }}
+                        </td>
+
+                        <td class="customer-name">
+                            {{ complaint[1] }}
+                        </td>
+
+                        <td>
+                            <div class="complaint-text">
+                                {{ complaint[2] }}
+                            </div>
+                        </td>
+
+                        <td>{{ complaint[3] }}</td>
+
+                        <td>
+                            {% if complaint[4] == "High" %}
+                                <span class="priority-badge priority-high">High</span>
+                            {% elif complaint[4] == "Medium" %}
+                                <span class="priority-badge priority-medium">Medium</span>
+                            {% else %}
+                                <span class="priority-badge priority-low">Low</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if complaint[5] == "Pending" %}
+
+                                <div class="status-pending mb-2">
+                                    <i class="bi bi-circle-fill me-1"
+                                       style="font-size:7px;"></i>
+                                    Pending
+                                </div>
+
+                                <form action="/resolve/{{ complaint[0] }}"
+                                      method="POST">
+                                    <button type="submit" class="resolve-btn">
+                                        <i class="bi bi-check2-circle"></i>
+                                        Resolve
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <span class="status-resolved">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    Resolved
+                                </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="ai-result">
+                                {% if complaint[6] %}
+                                    <span class="ai-label">
+                                        <i class="bi bi-stars"></i> AI Insights
+                                    </span>
+                                    <br>
+                                    {{ complaint[6] }}
+                                {% else %}
+                                    <span class="text-muted">
+                                        AI analysis unavailable
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                            No complaints found yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr id="noResults" style="display:none;">
+                        <td colspan="7" class="empty-message">
+                            <i class="bi bi-search fs-2 d-block mb-2"></i>
+                            No matching complaints found.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="text-secondary small mt-2" id="resultCount"></div>
+
+    </div>
+
+
+    <div class="text-center text-secondary mt-4"
+         style="font-size:12px;">
+        © 2026 SupportPilot AI | Intelligent Customer Support System
+    </div>
+
+</main>
+
+
+<!-- Flask chart data is kept separate from executable JavaScript -->
+<script type="application/json" id="chartData">
+{
+    "categoryLabels": {{ category_data | map(attribute=0) | list | tojson }},
+    "categoryValues": {{ category_data | map(attribute=1) | list | tojson }},
+    "priorityLabels": {{ priority_data | map(attribute=0) | list | tojson }},
+    "priorityValues": {{ priority_data | map(attribute=1) | list | tojson }}
+}
+</script>
+
+<!-- Analytics and Search JavaScript -->
+<script>
+    // Read chart data rendered by Flask
+    const chartData = JSON.parse(
+        document.getElementById("chartData").textContent
+    );
+
+    // Category Chart
+    new Chart(document.getElementById("categoryChart"), {
+        type: "bar",
+        data: {
+            labels: chartData.categoryLabels,
+            datasets: [{
+                label: "Complaints",
+                data: chartData.categoryValues,
+                backgroundColor: ["#4263eb", "#ed9a27", "#7652c8", "#218653"],
+                borderRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    // Priority Chart
+    new Chart(document.getElementById("priorityChart"), {
+        type: "doughnut",
+        data: {
+            labels: chartData.priorityLabels,
+            datasets: [{
+                data: chartData.priorityValues,
+                backgroundColor: ["#e34c64", "#ed9a27", "#218653"],
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+    // Search and Filters
+    const searchInput = document.getElementById("searchInput");
+    const priorityFilter = document.getElementById("priorityFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const resetFilters = document.getElementById("resetFilters");
+
+    function filterComplaints() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const priorityValue = priorityFilter.value;
+        const statusValue = statusFilter.value;
+
+        const rows = document.querySelectorAll(".complaint-row");
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+
+            const name = row.dataset.name;
+            const complaint = row.dataset.complaint;
+            const priority = row.dataset.priority;
+            const status = row.dataset.status;
+
+            const matchesSearch =
+                name.includes(searchValue) ||
+                complaint.includes(searchValue);
+
+            const matchesPriority =
+                priorityValue === "" || priority === priorityValue;
+
+            const matchesStatus =
+                statusValue === "" || status === statusValue;
+
+            if (matchesSearch && matchesPriority && matchesStatus) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+        const noResults = document.getElementById("noResults");
+
+        noResults.style.display =
+            (rows.length > 0 && visibleCount === 0) ? "" : "none";
+
+        document.getElementById("resultCount").textContent =
+            "Showing " + visibleCount + " of " + rows.length + " complaints";
+    }
+
+    searchInput.addEventListener("input", filterComplaints);
+    priorityFilter.addEventListener("change", filterComplaints);
+    statusFilter.addEventListener("change", filterComplaints);
+
+    resetFilters.addEventListener("click", function() {
+        searchInput.value = "";
+        priorityFilter.value = "";
+        statusFilter.value = "";
+        filterComplaints();
+    });
+
+    filterComplaints();
+
+</script>
+
+</body>
+</html>

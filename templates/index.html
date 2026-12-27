@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SupportPilot AI | Customer Support</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fc;
+            color: #17213b;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #101a35;
+            padding: 18px 7%;
+        }
+
+        .brand {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #a9b5ff;
+        }
+
+        .nav-label {
+            color: #cbd3e8;
+            font-size: 13px;
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(120deg, #101a35, #253b78, #5946a8);
+            padding: 75px 7% 110px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.13);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 49px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #a9b5ff;
+        }
+
+        .hero p {
+            color: #d9e0f5;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* Complaint Form */
+
+        .form-section {
+            padding: 0 20px 65px;
+            margin-top: -65px;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 760px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 15px 50px rgba(23,33,59,0.10);
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h2 {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .form-heading p {
+            color: #78839a;
+            font-size: 14px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #34405c;
+        }
+
+        .form-control {
+            border: 1px solid #e0e5ef;
+            background: #f9faff;
+            border-radius: 9px;
+            padding: 14px 15px;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #6578e8;
+            box-shadow: 0 0 0 3px rgba(101,120,232,0.12);
+        }
+
+        textarea.form-control {
+            min-height: 145px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            padding: 15px;
+            background: linear-gradient(100deg, #536de5, #7955d9);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(83,109,229,0.25);
+        }
+
+        /* Features */
+
+        .features {
+            max-width: 1050px;
+            margin: auto;
+            padding: 10px 20px 65px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 13px;
+            height: 100%;
+            border: 1px solid #edf0f6;
+        }
+
+        .feature-icon {
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .feature-card h5 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #7b859a;
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #101a35;
+            color: #b8c3dc;
+            text-align: center;
+            padding: 23px 15px;
+            font-size: 13px;
+        }
+
+        /* Mobile */
+
+        @media(max-width: 600px) {
+            .hero {
+                padding: 55px 22px 95px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .form-heading h2 {
+                font-size: 23px;
+            }
+
+            .nav-label {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+           <a href="/dashboard#complaints">Home</a>
+
+            <a href="/" class="brand">
+                SupportPilot <span>AI</span>
+            </a>
+
+            <span class="nav-label">
+                Smart Customer Support
+            </span>
+
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                ✦ AI POWERED CUSTOMER SUPPORT
+            </div>
+
+            <h1>
+                We're Here to <span>Help You.</span>
+            </h1>
+
+            <p>
+                Have a problem or need assistance?
+                Submit your complaint and let SupportPilot AI
+                help you get the support you deserve.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Complaint Form -->
+
+    <section class="form-section">
+
+        <div class="form-card">
+
+            <div class="form-heading">
+
+                <h2>Submit Your Complaint</h2>
+
+                <p>
+                    Please provide your details and describe your issue.
+                    Our support system will analyse your complaint.
+                </p>
+
+            </div>
+
+            <form action="/submit" method="POST">
+
+                <label class="form-label" for="customer-name">
+                    Customer Name
+                </label>
+
+                <input
+                    id="customer-name"
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label class="form-label" for="customer-complaint">
+                    Describe Your Complaint
+                </label>
+
+                <textarea
+                    id="customer-complaint"
+                    name="complaint"
+                    class="form-control"
+                    placeholder="Tell us about your issue in detail..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features -->
+
+    <section class="features">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">🤖</div>
+
+                    <h5>AI-Powered Analysis</h5>
+
+                    <p>
+                        Smart AI helps analyse and understand
+                        customer complaints.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <h5>Smart Prioritisation</h5>
+
+                    <p>
+                        Complaints are categorised according
+                        to their priority.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">🛡️</div>
+
+                    <h5>Reliable Support</h5>
+
+                    <p>
+                        Your complaint is saved in our
+                        support management system.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 SupportPilot AI |
+        Intelligent Customer Support System
+    </footer>
+
+</body>
+</html>
