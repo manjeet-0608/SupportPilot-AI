@@ -86,6 +86,14 @@ python app.py
 
 GitHub: [@manjeet-0608](https://github.com/manjeet-0608)
 
-## 🎯 Project Goal
+## 📸 Project Screenshots
+
+### Customer Portal
+![Customer Portal](screenshots/customer-portal.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+🎯 Project Goal
 
 To make customer support faster, smarter, and more efficient through AI-powered complaint management.
